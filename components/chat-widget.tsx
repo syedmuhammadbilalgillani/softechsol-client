@@ -4,7 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 
 /**
- * SoftechSol chat assistant (chat.softechsol.com widget, v0.1.0).
+ * SoftechSol chat assistant (chat.softechsol.com widget, v1).
  *
  * - Loaded with `lazyOnload` so it never competes with page content (Core Web Vitals).
  * - Hidden on /admin, like the Navbar and Footer.
@@ -22,14 +22,13 @@ export default function ChatWidget() {
   return (
     <Script
       id="softechsol-chat-widget"
-      src="https://chat.softechsol.com/widget/0.1.0/widget.js"
+      src="https://chat.softechsol.com/widget/v1/widget.js"
       strategy="lazyOnload"
       data-bot-id="softechsol-demo"
       data-adapter="mock"
       data-name="SoftechSol Assistant"
       data-name-ur="سوفٹیک سول اسسٹنٹ"
       data-supported-locales="en,ur"
-      data-language-switcher="true"
       data-cfasync="false"
     />
   );

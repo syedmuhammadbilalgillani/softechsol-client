@@ -43,7 +43,7 @@ const ScrollToTop = () => {
     <Button
       onClick={scrollToTop}
       size="icon"
-      className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 h-12 w-12"
+      className="fixed bottom-24 right-6 z-50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 h-12 w-12"
       aria-label="Scroll to top"
     >
       <ArrowUp className="h-5 w-5" />
