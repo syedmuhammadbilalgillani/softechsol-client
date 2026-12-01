@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Funnel_Display, Urbanist } from "next/font/google";
 import "./globals.css";
 import ScrollToTop from "@/components/scroll-to-top";
+import ChatWidget from "@/components/chat-widget";
 import { Toaster } from "@/components/ui/sonner";
 
 // Lazy load Navbar and Footer with better optimization
@@ -158,6 +159,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <ScrollToTop />
+        <ChatWidget />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
