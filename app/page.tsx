@@ -72,7 +72,7 @@ const Home = () => {
   return (
     <>
       <h1 className="text-[1px] text-transparent absolute top-0 left-0">
-        Softechsol
+        Softechsols
       </h1>
       <Suspense>
         {/* 1. Hero 6-Service Slider */}
