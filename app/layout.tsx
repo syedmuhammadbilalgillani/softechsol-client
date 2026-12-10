@@ -159,7 +159,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <ScrollToTop />
-        <ChatWidget />
+        {/* <ChatWidget /> */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
