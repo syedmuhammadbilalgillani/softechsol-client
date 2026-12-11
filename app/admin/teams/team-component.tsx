@@ -28,6 +28,7 @@ const TeamComponent = ({ teams }: { teams: Team[] }) => {
     <DataTable
       loading={false}
       columns={[
+        { label: "Order", key: "sortOrder" },
         { label: "Title", key: "title" },
         { label: "Position", key: "position" },
         { label: "LinkedIn URL", key: "linkedinUrl" },

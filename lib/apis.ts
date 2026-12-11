@@ -44,7 +44,11 @@ export const fetchTeams = unstable_cache(
       include: {
         featured_image: true,
       },
-    }),
+      orderBy: { sortOrder: "asc" },
+    }).then((rows) =>
+      // Stable tie-break by id (same sortOrder keeps creation order)
+      [...rows].sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)
+    ),
   ["teams"],
   { revalidate: REVALIDATE_SECONDS, tags: ["teams"] }
 );

@@ -9,6 +9,7 @@ const TeamsPage = async () => {
     include: {
       featured_image: true,
     },
+    orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
   });
   logger.info(teams);
   return (

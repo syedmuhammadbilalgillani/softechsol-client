@@ -23,7 +23,8 @@ export async function POST(req: Request) {
       instagramUrl,
       githubUrl,
       websiteUrl,
-      featured_image_id 
+      featured_image_id,
+      sortOrder
     } = await req.json();
 
     const team = await prisma.team.create({
@@ -37,7 +38,8 @@ export async function POST(req: Request) {
         instagramUrl,
         githubUrl,
         websiteUrl,
-        featured_image_id 
+        featured_image_id,
+        sortOrder: Number.isFinite(Number(sortOrder)) ? Math.trunc(Number(sortOrder)) : 0,
       },
     });
 
@@ -73,7 +75,8 @@ export async function PUT(req: Request) {
       instagramUrl,
       githubUrl,
       websiteUrl,
-      featured_image_id 
+      featured_image_id,
+      sortOrder
     } = await req.json();
 
     const team = await prisma.team.update({
@@ -88,7 +91,8 @@ export async function PUT(req: Request) {
         instagramUrl,
         githubUrl,
         websiteUrl,
-        featured_image_id 
+        featured_image_id,
+        sortOrder: Number.isFinite(Number(sortOrder)) ? Math.trunc(Number(sortOrder)) : 0,
       },
     });
 

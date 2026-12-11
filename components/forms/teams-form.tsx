@@ -27,6 +27,7 @@ export interface TeamMemberFormValues {
   githubUrl?: string;
   websiteUrl?: string;
   featured_image_id?: string;
+  sortOrder?: number | string;
 }
 
 export interface TeamMemberInitialData extends TeamMemberFormValues {
@@ -57,6 +58,7 @@ export const TeamMemberForm: React.FC<TeamMemberFormProps> = ({
     githubUrl: initialData?.githubUrl ?? "",
     websiteUrl: initialData?.websiteUrl ?? "",
     featured_image_id: initialData?.featured_image_id ?? "",
+    sortOrder: initialData?.sortOrder ?? 0,
   };
 
   const fields: FieldConfig[] = [
@@ -74,6 +76,14 @@ export const TeamMemberForm: React.FC<TeamMemberFormProps> = ({
       type: "input",
       required: true,
       placeholder: "Enter position (e.g. CEO, Developer)",
+      className: "col-span-full",
+    },
+    {
+      name: "sortOrder",
+      label: "Display Order (lower number shows first)",
+      type: "input",
+      InputType: "number",
+      placeholder: "0",
       className: "col-span-full",
     },
     {
