@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Check, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { STORAGE_URL } from "@/constants/url";
+import { resolveStorageUrl } from "@/constants/url";
 
 interface ServiceCategoryCardProps {
   slug: string;
@@ -30,11 +30,7 @@ const ServiceCategoryCard = ({
 }: ServiceCategoryCardProps) => {
   // Alternate the image/content sides to create visual rhythm down the page.
   const imageFirst = index % 2 === 0;
-  const url = image?.url
-    ? image?.url?.startsWith("/api")
-      ? `${STORAGE_URL}${image.url}`
-      : `${image.url}`
-    : "/placeholder.svg";
+  const url = resolveStorageUrl(image?.url);
   const categoryHref = `/services/${slug}`;
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl">

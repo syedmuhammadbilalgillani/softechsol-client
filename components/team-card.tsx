@@ -3,7 +3,7 @@
 import { GalleryItem, Team } from "@/app/generated/prisma";
 import ImageWrapper from "./image-wrapper";
 import { Twitter, Github, Globe } from "lucide-react";
-import { STORAGE_URL } from "@/constants/url";
+import { resolveStorageUrl } from "@/constants/url";
 import logger from "@/lib/logger";
 import { motion, Variants } from "framer-motion";
 import LinkedInIcon from "./svgs/linkedin";
@@ -100,7 +100,7 @@ const TeamCard = ({
       >
         {/* Main Image */}
         <ImageWrapper
-          src={`${STORAGE_URL}${data?.featured_image?.url}` || ""}
+          src={resolveStorageUrl(data?.featured_image?.url)}
           alt={data?.featured_image?.altText || ""}
           width={500}
           height={600}

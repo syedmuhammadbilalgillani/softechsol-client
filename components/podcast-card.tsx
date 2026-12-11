@@ -4,6 +4,7 @@ import Link from "next/link";
 import ImageWrapper from "./image-wrapper";
 import { GalleryItem, Podcast } from "@/app/generated/prisma";
 import { Play, ExternalLink } from "lucide-react";
+import { resolveStorageUrl } from "@/constants/url";
 
 type PodcastCardProps = {
   data: Podcast & { image: GalleryItem | null };
@@ -12,7 +13,7 @@ type PodcastCardProps = {
 const PodcastCard = ({ data }: PodcastCardProps) => {
   if (!data) return null;
 
-  const imageUrl = data.image?.url || "";
+  const imageUrl = data.image?.url ? resolveStorageUrl(data.image.url) : "";
   const imageAlt = data.image?.altText || data.title || "Podcast thumbnail";
   const formattedDate = data.publish_date
     ? new Date(data.publish_date).toLocaleDateString("en-US", {

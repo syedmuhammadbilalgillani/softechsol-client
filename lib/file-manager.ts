@@ -37,7 +37,7 @@ export async function ensureFolder(folderPath: string): Promise<string> {
 
 export function getStorageUrl(relativePath: string): string {
   const cleanPath = relativePath.replace(/^\//, "");
-  return `/storage/${cleanPath}`;
+  return `/api/storage/${cleanPath}`;
 }
 
 export async function uploadImage(

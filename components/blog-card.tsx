@@ -2,7 +2,7 @@ import Link from "next/link";
 import ImageWrapper from "./image-wrapper";
 import { Blog } from "@/constants/types";
 import { GalleryItem } from "@/app/generated/prisma";
-import { STORAGE_URL } from "@/constants/url";
+import { resolveStorageUrl } from "@/constants/url";
 import { ArrowRight } from "lucide-react";
 
 type BlogCardProps = {
@@ -21,11 +21,7 @@ const BlogCard = ({ data }: BlogCardProps) => {
   const blogHref =
     categorySlug && blogSlug ? `/blogs/${categorySlug}/${blogSlug}` : "/blogs";
 
-  const imageUrl =
-    data?.featured_image?.url &&
-    data?.featured_image?.url?.startsWith("https://res.cloudinary.com")
-      ? data?.featured_image?.url
-      : `${STORAGE_URL}${data?.featured_image?.url}`;
+  const imageUrl = resolveStorageUrl(data?.featured_image?.url);
   const imageAlt =
     data?.featured_image?.altText || data.title || "Blog featured image";
 

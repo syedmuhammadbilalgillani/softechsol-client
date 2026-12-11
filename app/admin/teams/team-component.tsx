@@ -1,4 +1,5 @@
 "use client";
+import { resolveStorageUrl } from "@/constants/url";
 import DataTable from "@/components/data-table";
 import React from "react";
 import { Team } from "@/app/generated/prisma/client";
@@ -35,7 +36,7 @@ const TeamComponent = ({ teams }: { teams: Team[] }) => {
           key: "featured_image.url",
           render: (row: any) => (
             <Image
-              src={row?.featured_image?.url}
+              src={resolveStorageUrl(row?.featured_image?.url)}
               alt={row?.title}
               width={100}
               height={100}

@@ -4,7 +4,7 @@ import Heading from "@/components/heading";
 import ImageWrapper from "@/components/image-wrapper";
 import { Button } from "@/components/ui/button";
 import { Blog } from "@/constants/types";
-import { DOMAIN_URL, STORAGE_URL } from "@/constants/url";
+import { DOMAIN_URL, resolveStorageUrl } from "@/constants/url";
 import {
   fetchBlogBySlug,
   fetchBlogs,
@@ -199,11 +199,7 @@ const BlogDetailPage = async ({
   }
 
   const featuredImage = blog?.featured_image as GalleryItem | null;
-  const imageUrl =
-    featuredImage?.url &&
-    featuredImage?.url?.startsWith("https://res.cloudinary.com")
-      ? featuredImage?.url
-      : `${STORAGE_URL}${featuredImage?.url}`;
+  const imageUrl = resolveStorageUrl(featuredImage?.url);
   const imageAlt =
     featuredImage?.altText || blog?.title || "Blog featured image";
 

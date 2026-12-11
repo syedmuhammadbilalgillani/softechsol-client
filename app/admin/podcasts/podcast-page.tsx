@@ -1,4 +1,5 @@
 "use client";
+import { resolveStorageUrl } from "@/constants/url";
 import DataTable from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import axios from "axios";
@@ -62,7 +63,7 @@ const PodcastPage = ({ podcasts }: { podcasts: any }) => {
             <div className="w-20 h-20 relative">
               {row?.image?.url ? (
                 <Image
-                  src={row.image.url}
+                  src={resolveStorageUrl(row.image.url)}
                   alt={row.image?.altText || row.title}
                   width={80}
                   height={80}

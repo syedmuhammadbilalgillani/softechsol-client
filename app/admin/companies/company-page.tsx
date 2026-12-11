@@ -1,4 +1,5 @@
 "use client";
+import { resolveStorageUrl } from "@/constants/url";
 import DataTable from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import axios from "axios";
@@ -37,7 +38,7 @@ const CompanyPage = ({ companies }: { companies: any }) => {
           key: "featured_image.url",
           render: (row: any) => (
             <Image
-              src={row?.featured_image?.url}
+              src={resolveStorageUrl(row?.featured_image?.url)}
               alt={row.featured_image?.altText}
               width={100}
               height={100}

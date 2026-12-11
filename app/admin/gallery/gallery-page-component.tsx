@@ -7,6 +7,7 @@ import axios from "axios";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { resolveStorageUrl } from "@/constants/url";
 
 const GalleryPageComponent = ({
   galleryItems,
@@ -34,7 +35,7 @@ const GalleryPageComponent = ({
               key: "image",
               render: (item: { url: string; altText: string }) => (
                 <Image
-                  src={item.url}
+                  src={resolveStorageUrl(item.url)}
                   alt={item.altText}
                   width={100}
                   height={100}

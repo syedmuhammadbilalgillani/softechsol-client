@@ -37,6 +37,9 @@ export async function GET(
   try {
     const { path: pathSegments } = await params;
     const filePath = pathSegments.join(path.sep);
+    if (pathSegments.some((segment) => segment === ".." || segment.includes("/") || segment.includes("\\"))) {
+      return NextResponse.json({ error: "Invalid path" }, { status: 400 });
+    }
 
     // Prevent directory traversal
     const normalizedPath = filePath
@@ -44,10 +47,10 @@ export async function GET(
       .filter((segment) => segment && segment !== "..")
       .join(path.sep);
 
-    const fullPath = path.join(STORAGE_BASE, normalizedPath);
+    const fullPath = path.resolve(STORAGE_BASE, normalizedPath);
 
     // Ensure the path is within storage base
-    if (!fullPath.startsWith(STORAGE_BASE)) {
+    if (!fullPath.startsWith(path.resolve(STORAGE_BASE) + path.sep)) {
       logger.warn("Attempted access outside storage base", {
         requestedPath: filePath,
         normalizedPath,

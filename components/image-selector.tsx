@@ -12,6 +12,7 @@ import {
 import { UploadCloud } from "lucide-react";
 import logger from "@/utils/logger";
 import { GalleryForm } from "@/components/forms/gallery-form";
+import { resolveStorageUrl } from "@/constants/url";
 
 type Image = {
   id: string;
@@ -217,7 +218,7 @@ export function ImageSelector({ name, multiple = false }: Props) {
                     className="relative w-32 h-28 rounded-lg overflow-hidden shadow-md group"
                   >
                     <img
-                      src={img.url}
+                      src={resolveStorageUrl(img.url)}
                       alt={img.altText}
                       className="w-full h-full object-cover"
                     />
@@ -316,7 +317,7 @@ export function ImageSelector({ name, multiple = false }: Props) {
                     >
                       <div className="aspect-square relative bg-gray-100">
                         <img
-                          src={image.url}
+                          src={resolveStorageUrl(image.url)}
                           alt={image.altText}
                           className="w-full h-full object-cover"
                         />

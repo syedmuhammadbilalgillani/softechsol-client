@@ -275,9 +275,10 @@ const About = async () => {
           <div className="grid items-center gap-8 rounded-3xl bg-[#0c1227] p-6 text-white md:grid-cols-[minmax(0,320px)_1fr] md:gap-12 md:p-10">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/10">
               <Image
-                src="/ceo.png"
+                src="/api/ceo-image"
                 alt="McKaleb Eddie Harlemon, CEO of SoftechSol"
                 fill
+                unoptimized
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 320px"
               />
