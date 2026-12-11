@@ -536,7 +536,7 @@ const ServiceCategoryPage = async ({
                   className="bg-[#0e1630] hover:bg-slate-800 text-white border border-slate-700/80 font-medium transition-all"
                 >
                   <a
-                    href="https://wa.me/923062993712"
+                    href="https://wa.me/923139749670"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -907,7 +907,7 @@ const ServiceCategoryPage = async ({
               className="bg-[#0e1630] hover:bg-slate-800 text-white border border-slate-700/80 font-medium"
             >
               <a
-                href="https://wa.me/923062993712"
+                href="https://wa.me/923139749670"
                 target="_blank"
                 rel="noopener noreferrer"
               >

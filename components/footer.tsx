@@ -232,7 +232,7 @@ const Footer = () => {
                       aria-hidden="true"
                     />
                     <a
-                      href={`https://wa.me/${socialMediaLinks.phone}`}
+                      href={`https://wa.me/${socialMediaLinks.phone.replace(/[^0-9]/g, "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-300 hover:text-primary transition-colors text-sm"

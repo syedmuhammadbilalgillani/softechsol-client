@@ -274,10 +274,9 @@ const About = async () => {
         <section aria-labelledby="ceo-heading" className="py-12 md:py-16">
           <div className="grid items-center gap-8 rounded-3xl bg-[#0c1227] p-6 text-white md:grid-cols-[minmax(0,320px)_1fr] md:gap-12 md:p-10">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/10">
-              {/* Save the CEO photo at public/about/ceo.jpg and change the src below to /about/ceo.jpg. */}
               <Image
                 src="/ceo.png"
-                alt="Photo placeholder for McKaleb Eddie Harlemon"
+                alt="McKaleb Eddie Harlemon, CEO of SoftechSol"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 320px"
@@ -287,6 +286,7 @@ const About = async () => {
               <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">Leadership</p>
               <h2 id="ceo-heading" className="text-3xl font-bold md:text-4xl">McKaleb Eddie Harlemon</h2>
               <p className="mt-3 text-lg text-slate-300">CEO, SoftechSol</p>
+              <p className="mt-2 text-sm font-medium text-sky-300">From USA</p>
             </div>
           </div>
         </section>
