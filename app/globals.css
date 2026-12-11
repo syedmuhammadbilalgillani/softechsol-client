@@ -12,8 +12,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-urbanist: var(--font-urbanist);
-  --font-funnel-display: var(--font-funnel-display);
+  --font-urbanist: "Urbanist", Arial, sans-serif;
+  --font-funnel-display: "Funnel Display", Arial, sans-serif;
   --color-primary: #0054a0;
   --color-darkblue: #0c1227;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -61,7 +61,7 @@ body {
   background: #ffffff;
   color: black;
   /* font-family: "Funnel Display" !important; */
-  font-family: "Urbanist" !important;
+  font-family: "Urbanist", Arial, sans-serif !important;
 }
 
 /* 

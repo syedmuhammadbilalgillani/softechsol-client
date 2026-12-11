@@ -104,13 +104,6 @@ export async function updateImage(
   filename?: string
 ): Promise<UploadResult> {
   try {
-    if (oldUrl) {
-      try {
-        await deleteImage(oldUrl);
-      } catch (error: unknown) {
-        logger.warn(error, "Failed to delete old image during update");
-      }
-    }
     return await uploadImage(newFile, folder, filename);
   } catch (error: unknown) {
     logger.error(error, "Error updating image");

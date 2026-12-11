@@ -1,17 +1,12 @@
-import { GalleryItem, Project } from "@/app/generated/prisma";
-import { fetchProjects } from "@/lib/apis";
-import logger from "@/lib/logger";
+import { getDisplayProjects } from "@/lib/projects";
 import Link from "next/link";
 import Heading from "./heading";
 import ProjectCard from "./project-card";
 import { buttonVariants } from "./ui/button";
 
-const ProjectSection = async () => {
-  const projectsData = await fetchProjects({ limit: 6 });
-  logger.info(projectsData, "projects data");
-
-  const hasProjects = projectsData && Array.isArray(projectsData) && projectsData.length > 0;
-  const displayProjects = hasProjects ? projectsData.slice(0, 6) : [];
+const ProjectSection = () => {
+  const displayProjects = getDisplayProjects().slice(0, 6);
+  const hasProjects = displayProjects.length > 0;
 
   return (
     <main className="main py-10 md:py-16">
@@ -51,8 +46,8 @@ const ProjectSection = async () => {
         ) : (
           <>
             <div className="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6 md:gap-8">
-              {displayProjects.map((project: Project, index: number) => (
-                <ProjectCard key={project?.project_id || index} data={project as Project & { image: GalleryItem | null }} />
+              {displayProjects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
               ))}
             </div>
             

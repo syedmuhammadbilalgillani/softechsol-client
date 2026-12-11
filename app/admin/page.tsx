@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   FileText,
   Users,
-  FolderGit2,
   Briefcase,
   Mail,
   Image as ImageIcon,
@@ -27,14 +26,12 @@ export default async function AdminDashboardPage() {
   const [
     blogsCount,
     teamsCount,
-    projectsCount,
     jobsCount,
     newInquiriesCount,
     galleryCount,
   ] = await Promise.all([
     prisma.blog.count().catch(() => 0),
     prisma.team.count().catch(() => 0),
-    prisma.project.count().catch(() => 0),
     prisma.job.count().catch(() => 0),
     prisma.contactUs.count({ where: { status: "NEW" } }).catch(() => 0),
     prisma.galleryItem.count().catch(() => 0),
@@ -54,13 +51,6 @@ export default async function AdminDashboardPage() {
       icon: Users,
       href: "/admin/teams",
       color: "text-emerald-600 bg-emerald-50",
-    },
-    {
-      title: "Projects",
-      count: projectsCount,
-      icon: FolderGit2,
-      href: "/admin/projects",
-      color: "text-purple-600 bg-purple-50",
     },
     {
       title: "Active Jobs",

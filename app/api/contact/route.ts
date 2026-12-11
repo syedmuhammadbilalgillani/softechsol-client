@@ -138,6 +138,10 @@ export async function DELETE(req: Request) {
 // POST - Create manual contact submission (Admin lead entry or public fallback)
 export async function POST(req: Request) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session || !["ADMIN", "EDITOR"].includes((session.user as any)?.role)) {
+      return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
+    }
     const body = await req.json();
     const { name, email, phone, service_id, notes, status } = body;
 

@@ -1,59 +1,55 @@
-"use client";
-import { GalleryItem, Project } from "@/app/generated/prisma";
-import { STORAGE_URL } from "@/constants/url";
-import ImageWrapper from "./image-wrapper";
-import ArrowRight from "./svgs/arrow-right";
+import type { Project } from "@/content/projects";
 
+/** Text-only project card, shared by Home ("Recent Work") and /projects. No images. */
 const ProjectCard = ({
-  data,
+  project,
+  index,
 }: {
-  data: Project & { image: GalleryItem | null };
+  project: Project;
+  index: number;
 }) => {
-  const url = data?.image?.url?.startsWith("https://res.cloudinary.com")
-    ? data?.image?.url
-    : `${STORAGE_URL}${data?.image?.url}`;
+  const hasTags = project.technologies.length > 0;
+
   return (
-    <article className="group hover:rotate-1 hover:scale-105 relative mb-6 shadow p-5 rounded-xl w-full min-h-[400px] overflow-hidden transition-all duration-300  hover:shadow-lg">
-      {/* Progress bar */}
-      <div className="absolute top-0 left-0 w-0 h-1 bg-linear-to-r from-darkblue via-primary to-white group-hover:w-full transition-all duration-500 ease-out z-10 rounded-t-xl"></div>
-      
-      <ImageWrapper
-        src={url}
-        alt={data?.image?.altText || ""}
-        quality={100}
-        width={500}
-        height={500}
-        className="rounded-xl min-h-[180px] max-h-[180px] object-cover shadow aspect-video w-full transition-transform duration-300 "
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
+    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#0054a0]/30 hover:shadow-xl md:p-9">
+      {/* Accent bar grows on hover */}
+      <span
+        className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-[#0054a0] to-sky-400 transition-transform duration-500 group-hover:scale-x-100"
+        aria-hidden="true"
       />
 
-      <div className="flex justify-between gap-5 items-center mt-2 ">
-        <header>
-          <div className="flex justify-between gap-5 items-center mb-2">
-            <h3 className="text-2xl font-bold line-clamp-2 ">{data?.title || ""}</h3>
-            <a
-              href={data?.url || "/"}
-              aria-label={`View details of ${data?.title || "this project"}`}
-              className="transition-transform duration-300 group-hover:translate-x-1"
+      <span
+        className="select-none text-6xl font-bold leading-none text-[#0054a0]/15 transition-colors duration-300 group-hover:text-[#0054a0]/30 md:text-7xl"
+        aria-hidden="true"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <h3 className="mt-5 text-2xl font-bold leading-tight text-[#0c1227] md:text-3xl">
+        {project.title}
+      </h3>
+
+      {project.description && (
+        <p className="mt-4 leading-relaxed text-slate-600">
+          {project.description}
+        </p>
+      )}
+
+      {hasTags && (
+        <ul
+          className="mt-auto flex flex-wrap gap-2 pt-7"
+          aria-label={`${project.title} technologies`}
+        >
+          {project.technologies.map((technology) => (
+            <li
+              key={technology}
+              className="rounded-full bg-[#0054a0]/8 px-3 py-1 text-xs font-semibold text-[#0054a0]"
             >
-              <ArrowRight />
-            </a>
-          </div>
-          <p title={data?.description || ""} className="text-gray-500 line-clamp-4">
-            {data?.description || ""}
-          </p>
-          <div className="flex flex-wrap items-center gap-2 my-2">
-            {data?.technologies?.map((tag: string) => (
-              <div
-                key={tag}
-                className="text-sm  bg-primary px-2 py-1 rounded-full text-white transition-all duration-300 "
-              >
-                {tag}
-              </div>
-            ))}
-          </div>
-        </header>
-      </div>
+              {technology}
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 };

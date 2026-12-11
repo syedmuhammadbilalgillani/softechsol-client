@@ -9,6 +9,7 @@ import { authOptions } from "@/lib/auth";
 export async function GET() {
   try {
     const jobs = await prisma.job.findMany({
+      where: { status: "PUBLISHED" },
       include: {
         categories: {
           include: {

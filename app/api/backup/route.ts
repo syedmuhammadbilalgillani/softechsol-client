@@ -298,6 +298,7 @@ export async function POST(request: Request) {
     // Parse request body or multipart form
     let backupData: any = null;
     let assetsCount = 0;
+    const pendingAssets: Array<{ relativeName: string; data: Buffer }> = [];
     const contentType = request.headers.get("content-type") || "";
 
     const targetStoragePath = process.env.STORAGE_BASE_PATH
@@ -345,13 +346,15 @@ export async function POST(request: Request) {
           );
         }
 
-        // Extract assets under storage/ to targetStoragePath
+        // Keep assets in memory until the database restore succeeds.
         for (const entry of zip.getEntries()) {
           if (entry.entryName.startsWith("storage/") && !entry.isDirectory) {
             const relativeName = entry.entryName.replace(/^storage\//, "");
-            const outPath = path.join(targetStoragePath, relativeName);
-            await mkdir(path.dirname(outPath), { recursive: true });
-            await writeFile(outPath, entry.getData());
+            const outPath = path.resolve(targetStoragePath, relativeName);
+            if (!outPath.startsWith(path.resolve(targetStoragePath) + path.sep)) {
+              return NextResponse.json({ error: "Invalid asset path" }, { status: 400 });
+            }
+            pendingAssets.push({ relativeName, data: entry.getData() });
             assetsCount++;
           }
         }
@@ -392,7 +395,9 @@ export async function POST(request: Request) {
     }
 
     // Validate backup data structure
-    if (!backupData || !backupData.data) {
+    const requiredCollections = ["galleryItems", "users", "blogCategories", "teams", "podcasts", "companies", "projects", "blogs", "blogCategoryRelations", "jobCategories", "jobs", "jobCategoryRelations", "contactUs"];
+    if (backupData?.version !== "1.0" || !backupData.data ||
+        !requiredCollections.every((name) => Array.isArray(backupData.data[name]))) {
       logger.error("[Backup API] Invalid backup data structure");
       return NextResponse.json(
         { error: "Invalid backup data format" },
@@ -1045,6 +1050,20 @@ export async function POST(request: Request) {
             }
           }
 
+          if (importResults.errors.length > 0) {
+            throw new Error(`Restore rejected ${importResults.errors.length} records: ${importResults.errors.join("; ")}`);
+          }
+          for (const [table, column] of [
+            ["User", "user_id"], ["BlogCategory", "category_id"],
+            ["Team", "id"], ["Podcast", "id"], ["MyCompanies", "company_id"],
+            ["Project", "project_id"], ["Blog", "blog_id"],
+            ["JobCategory", "category_id"], ["Job", "job_id"],
+            ["ContactUs", "contact_id"],
+          ]) {
+            await tx.$executeRawUnsafe(
+              `SELECT setval(pg_get_serial_sequence('"${table}"', '${column}'), COALESCE((SELECT MAX("${column}") FROM "${table}"), 1), EXISTS(SELECT 1 FROM "${table}"))`
+            );
+          }
           return importResults;
         } catch (error: any) {
           logger.error("[Backup API] Transaction error during import", error);
@@ -1058,6 +1077,11 @@ export async function POST(request: Request) {
       }
     );
 
+    for (const asset of pendingAssets) {
+      const outPath = path.resolve(targetStoragePath, asset.relativeName);
+      await mkdir(path.dirname(outPath), { recursive: true });
+      await writeFile(outPath, asset.data);
+    }
     const duration = Date.now() - startTime;
     const totalCreated = Object.values(result.created).reduce(
       (sum, count) => sum + count,

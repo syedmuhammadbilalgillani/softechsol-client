@@ -145,8 +145,8 @@ const About = async () => {
 
             <div className="relative w-full aspect-square max-w-[480px] mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200">
               <Image
-                src="/about/teambanner.webp"
-                alt="SoftechSol team members collaborate on engineering solutions"
+                src="/about/origin-story-generated.png"
+                alt="Illustrative scene of software professionals collaborating around laptops"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 480px"
@@ -235,9 +235,9 @@ const About = async () => {
             {/* Center Image */}
             <div className="col-span-1 h-[420px] w-full relative rounded-2xl overflow-hidden shadow-md border border-slate-200">
               <Image
-                src="/about/aboutgrid.webp"
+                src="/about/core-values-generated.png"
                 fill
-                alt="SoftechSol engineering and teamwork values"
+                alt="Illustrative scene of designers reviewing a digital interface"
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 400px"
               />
@@ -270,6 +270,26 @@ const About = async () => {
 
         {/* 5. STATS SECTION */}
         <AboutStatsSection />
+
+        <section aria-labelledby="ceo-heading" className="py-12 md:py-16">
+          <div className="grid items-center gap-8 rounded-3xl bg-[#0c1227] p-6 text-white md:grid-cols-[minmax(0,320px)_1fr] md:gap-12 md:p-10">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/10">
+              {/* Save the CEO photo at public/about/ceo.jpg and change the src below to /about/ceo.jpg. */}
+              <Image
+                src="/ceo.png"
+                alt="Photo placeholder for McKaleb Eddie Harlemon"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 320px"
+              />
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">Leadership</p>
+              <h2 id="ceo-heading" className="text-3xl font-bold md:text-4xl">McKaleb Eddie Harlemon</h2>
+              <p className="mt-3 text-lg text-slate-300">CEO, SoftechSol</p>
+            </div>
+          </div>
+        </section>
 
         {/* 6. TEAM SECTION */}
         {teams && teams.length > 0 && <AboutTeamSection teams={teams} />}

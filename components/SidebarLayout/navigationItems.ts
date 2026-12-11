@@ -1,7 +1,6 @@
 import {
   Briefcase,
   Building2,
-  Folder,
   Home,
   Image,
   Newspaper,
@@ -51,12 +50,6 @@ export const navigation = [
         title: "Podcasts",
         url: "/admin/podcasts",
         icon: Radio,
-        isActive: false,
-      },
-      {
-        title: "Projects",
-        url: "/admin/projects",
-        icon: Folder,
         isActive: false,
       },
       {

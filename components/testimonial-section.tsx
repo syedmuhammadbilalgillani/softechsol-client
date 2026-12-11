@@ -65,7 +65,7 @@ const TestimonialSection = () => {
 
   return (
     <section aria-label="Our Delivery Promise" className="py-12 md:py-20 bg-white overflow-hidden">
-      <div className="main space-y-10 md:space-y-12">
+      <div className="main mt-0 space-y-10 md:space-y-12">
         {/* Section Header with Desktop Scroll Controls on smaller viewports */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div className="space-y-3 max-w-2xl">
@@ -83,7 +83,7 @@ const TestimonialSection = () => {
           </div>
 
           {/* Glide Controls for mobile & tablet */}
-          <div className="flex lg:hidden items-center gap-2 self-start sm:self-end shrink-0">
+          <div className="flex xl:hidden items-center gap-2 self-start sm:self-end shrink-0">
             <Button
               type="button"
               variant="outline"
@@ -112,7 +112,7 @@ const TestimonialSection = () => {
         {/* Single Row Connected Track (4 Cards in 1 Row with Continuous Timeline) */}
         <div
           ref={scrollContainerRef}
-          className="flex flex-nowrap lg:grid lg:grid-cols-4 items-stretch gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-4 px-1"
+          className="flex flex-nowrap xl:grid xl:grid-cols-4 items-stretch gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-4 px-1"
         >
           {whyChooseUs.map((item, idx) => {
             const Icon = iconMap[item.icon] ?? Rocket;
@@ -123,7 +123,7 @@ const TestimonialSection = () => {
             return (
               <div
                 key={item.step}
-                className="w-[280px] sm:w-[300px] lg:w-auto shrink-0 flex flex-col group select-none"
+                className="w-[280px] sm:w-[300px] xl:w-auto shrink-0 flex flex-col group select-none"
               >
                 {/* 1. Step Number */}
                 <div className="text-center mb-1">
@@ -142,7 +142,7 @@ const TestimonialSection = () => {
                 <div className="relative flex items-center justify-center my-3.5">
                   {/* Left Line Segment */}
                   <div
-                    className={`absolute left-0 right-1/2 h-[2px] transition-colors ${
+                    className={`absolute -left-3 right-1/2 h-[2px] transition-colors ${
                       isFirst
                         ? "opacity-0"
                         : isLast
@@ -153,7 +153,7 @@ const TestimonialSection = () => {
 
                   {/* Right Line Segment */}
                   <div
-                    className={`absolute left-1/2 right-0 h-[2px] transition-colors ${
+                    className={`absolute left-1/2 -right-3 h-[2px] transition-colors ${
                       isLast
                         ? "opacity-0"
                         : isPenultimate
@@ -211,9 +211,9 @@ const TestimonialSection = () => {
                   </div>
 
                   {/* Bottom Deliverable Guarantee */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-gray-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span className="truncate">{item.deliverable}</span>
+                  <div className="pt-3 border-t border-slate-100 flex items-start gap-1.5 text-xs font-semibold leading-snug text-gray-700">
+                    <CheckCircle2 className="mt-px w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{item.deliverable}</span>
                   </div>
                 </article>
               </div>

@@ -69,18 +69,25 @@ export async function PUT(
   let newUrl = existing.url;
 
   if (file) {
-    // Update image using file-manager (deletes old, uploads new)
+    // Preserve the old image until the database points at the new one.
     const updated = await updateImage(file, existing.url, "gallery");
     newUrl = updated.url;
   }
 
-  const item = await prisma.galleryItem.update({
+  let item;
+  try {
+    item = await prisma.galleryItem.update({
     where: { id },
     data: {
       url: newUrl,
       altText: parsed.data.altText,
     },
-  });
+    });
+  } catch (error) {
+    if (newUrl !== existing.url) await deleteImage(newUrl);
+    throw error;
+  }
+  if (newUrl !== existing.url) await deleteImage(existing.url);
 
   await revalidateTag("gallery");
 

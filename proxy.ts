@@ -17,9 +17,10 @@ export async function proxy(req: NextRequest) {
     pathname.startsWith("/admin/login");
 
   // Get NextAuth token using shared secret
-  const secret =
-    process.env.NEXTAUTH_SECRET ||
-    "dhjsagiuey872y3cydhasie8q72YYXE872YEXYIAUSHX";
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    return new NextResponse("Authentication is not configured", { status: 503 });
+  }
 
   let token = null;
   try {

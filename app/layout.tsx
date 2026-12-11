@@ -1,7 +1,6 @@
 import { DOMAIN_URL, socialMediaLinks } from "@/constants/url";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { Funnel_Display, Urbanist } from "next/font/google";
 import "./globals.css";
 import ScrollToTop from "@/components/scroll-to-top";
 import ChatWidget from "@/components/chat-widget";
@@ -18,20 +17,6 @@ const Footer = dynamic(() => import("@/components/footer"), {
   loading: () => <footer className="h-32 bg-background" />, // Minimal loading state
 });
 
-const funnelDisplay = Funnel_Display({
-  variable: "--font-funnel-display",
-  subsets: ["latin"],
-  display: "swap", // Add this for better font loading
-  preload: true,
-  fallback: ["arial"], // Add fallback fonts
-});
-const urbanistFont = Urbanist({
-  variable: "--font-urbanist",
-  subsets: ["latin"],
-  display: "swap", // Add this for better font loading
-  preload: true,
-  fallback: ["arial"], // Add fallback fonts
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(DOMAIN_URL),
@@ -142,7 +127,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${funnelDisplay.variable} ${urbanistFont.variable} antialiased`}
+        className="antialiased"
       >
         <Toaster 
           position="top-center"

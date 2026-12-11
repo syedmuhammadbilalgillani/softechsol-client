@@ -1,7 +1,6 @@
 "use server";
 import logger from "@/lib/logger";
 import prisma from "@/lib/prisma";
-import nodemailer from "nodemailer";
 import { getAllServicesList } from "@/constants/services";
 
 // Email templates (keeping existing templates)
@@ -252,72 +251,53 @@ const getUserEmailTemplate = (data: { name: string }) => {
   `;
 };
 
-// Create reusable transporter
-const createTransporter = () => {
-  // Validate SMTP credentials
-  logger.debug(process.env.SMTP_USER, "SMTP_USER");
-  logger.debug(process.env.SMTP_PASSWORD, "SMTP_PASSWORD");
-  logger.debug(process.env.SMTP_HOST, "SMTP_HOST");
-  logger.debug(process.env.SMTP_PORT, "SMTP_PORT");
-  logger.debug(process.env.SMTP_SECURE, "SMTP_SECURE");
-  logger.debug(process.env.SMTP_FROM, "SMTP_FROM");
-  logger.debug(process.env.COMPANY_NAME, "COMPANY_NAME");
-  logger.debug(process.env.NODE_ENV, "NODE_ENV");
-  logger.debug(process.env.NEXT_PUBLIC_NODE_ENV, "NEXT_PUBLIC_NODE_ENV");
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASSWORD) {
-    throw new Error(
-      "SMTP credentials are not configured. Please check your .env.local file."
-    );
-  }
-
-  // Check for placeholder password
-  const placeholderPatterns = [
-    "/* secret */",
-    "your-password",
-    "your-email-password",
-    "password",
-  ];
-  if (
-    placeholderPatterns.some((pattern) =>
-      process.env.SMTP_PASSWORD?.includes(pattern)
-    )
-  ) {
-    throw new Error(
-      "SMTP_PASSWORD appears to be a placeholder. Please set your actual email password in .env.local"
-    );
-  }
-
-  // GoDaddy Email Configuration (secureserver.net)
-  const smtpHost = process.env.SMTP_HOST || "smtpout.secureserver.net";
-  const smtpPort = parseInt(process.env.SMTP_PORT || "587");
-  const isSecure = process.env.SMTP_SECURE === "true";
-
-  // Ensure SMTP_USER is the full email address
-  const smtpUser = process.env.SMTP_USER.includes("@")
-    ? process.env.SMTP_USER
-    : `${process.env.SMTP_USER}@${process.env.SMTP_DOMAIN || "softechsol.com"}`;
-
-  // GoDaddy secureserver.net configuration
-  return nodemailer.createTransport({
-    host: smtpHost,
-    port: smtpPort,
-    secure: isSecure, // false for 587, true for 465
-    requireTLS: !isSecure, // Require TLS for port 587
-    auth: {
-      user: smtpUser, // Full email address required
-      pass: process.env.SMTP_PASSWORD,
-    },
-    tls: {
-      rejectUnauthorized: false,
-      minVersion: "TLSv1.2", // Use TLS 1.2 or higher (NOT SSLv3)
-    },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000,
-    debug: process.env.NODE_ENV === "development",
-    logger: process.env.NODE_ENV === "development",
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
   });
-};
+
+async function sendWithResend(message: {
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
+  idempotencyKey: string;
+}): Promise<string> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+  if (!apiKey || !from) {
+    throw new Error("Resend email is not configured");
+  }
+
+  const result = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": message.idempotencyKey,
+    },
+    body: JSON.stringify({
+      from,
+      to: [message.to],
+      subject: message.subject,
+      html: message.html,
+      ...(message.replyTo ? { reply_to: message.replyTo } : {}),
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+  const body = await result.json();
+  if (!result.ok || !body.id) {
+    throw new Error(`Resend request failed (${result.status}): ${body.message || "Unknown error"}`);
+  }
+  return body.id;
+}
 
 // DoS protection: Maximum field lengths (must match client-side)
 const MAX_FIELD_LENGTHS = {
@@ -533,68 +513,54 @@ export const ContactAction = async (formData: FormData) => {
     }
     console.log(`[Contact Form Server] Database entry created successfully! contact_id: ${response.contact_id}`);
 
-    // Send emails
-    let transporter;
-    try {
-      console.log("[Contact Form Server] Setting up SMTP transport...");
-      transporter = createTransporter();
-      console.log("[Contact Form Server] SMTP transport ready");
-    } catch (transporterError: any) {
-      console.error("[Contact Form Server] SMTP Config Error:", transporterError.message);
-      // Still save to database even if email fails
-      return {
-        success: true,
-        response,
-        warning: transporterError.message,
-      };
-    }
-
-    const hrEmail =
-      process.env.HR_EMAIL || process.env.SMTP_USER || "hr@example.com";
-    const fromEmail =
-      process.env.SMTP_FROM || process.env.SMTP_USER || "noreply@example.com";
+    const hrEmail = process.env.HR_EMAIL;
     const companyName = process.env.COMPANY_NAME || "SoftTech Solutions";
 
     // Prepare email data
     const emailData = {
-      name: name.trim(),
-      company: company?.trim() || null,
-      email: email.trim(),
-      phone: phone?.trim() || null,
-      message: message?.trim() || null,
-      service: serviceName,
+      name: escapeHtml(name.trim()),
+      company: company?.trim() ? escapeHtml(company.trim()) : null,
+      email: escapeHtml(email.trim()),
+      phone: phone?.trim() ? escapeHtml(phone.trim()) : null,
+      message: message?.trim() ? escapeHtml(message.trim()) : null,
+      service: serviceName ? escapeHtml(serviceName) : null,
     };
     
-    // Send email to HR
+    const emailWarnings: string[] = [];
+
+    // Notify the team and keep the inquiry saved if email delivery fails.
     try {
-      console.log(`[Contact Form Server] Sending alert email to HR (${hrEmail})...`);
-      const hrResult = await transporter.sendMail({
-        from: `"${companyName}" <${fromEmail}>`,
+      if (!hrEmail) throw new Error("HR_EMAIL is not configured");
+      const hrMessageId = await sendWithResend({
         to: hrEmail,
         subject: `New Contact Form Submission from ${name.trim()}`,
         html: getHREmailTemplate(emailData),
+        replyTo: email.trim(),
+        idempotencyKey: `contact-${response.contact_id}-team`,
       });
-      console.log(`[Contact Form Server] HR email sent successfully! MessageId: ${hrResult.messageId}`);
+      logger.info(`Contact alert sent with Resend: ${hrMessageId}`);
     } catch (emailError: any) {
       console.error("[Contact Form Server] Failed to send HR email:", emailError.message || emailError);
+      emailWarnings.push("Team notification could not be sent");
     }
 
     // Send confirmation email to user
     try {
       console.log(`[Contact Form Server] Sending confirmation email to user (${email.trim()})...`);
-      const userResult = await transporter.sendMail({
-        from: `"${companyName}" <${fromEmail}>`,
+      const userMessageId = await sendWithResend({
         to: email.trim(),
         subject: `Thank You for Contacting ${companyName}`,
-        html: getUserEmailTemplate({ name: name.trim() }),
+        html: getUserEmailTemplate({ name: escapeHtml(name.trim()) }),
+        idempotencyKey: `contact-${response.contact_id}-confirmation`,
       });
-      console.log(`[Contact Form Server] Confirmation email sent successfully to user! MessageId: ${userResult.messageId}`);
+      logger.info(`Contact confirmation sent with Resend: ${userMessageId}`);
     } catch (emailError: any) {
       console.error("[Contact Form Server] Failed to send user confirmation email:", emailError.message || emailError);
+      emailWarnings.push("Confirmation email could not be sent");
     }
 
     console.log("================== [Contact Form Process Complete: SUCCESS] ==================\n");
-    return { success: true, response };
+    return { success: true, response, warning: emailWarnings.join("; ") || undefined };
   } catch (error: any) {
     console.error("[Contact Form Server] Fatal submission error:", error?.message || error);
     return {

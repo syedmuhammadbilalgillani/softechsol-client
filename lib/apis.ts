@@ -49,24 +49,6 @@ export const fetchTeams = unstable_cache(
   { revalidate: REVALIDATE_SECONDS, tags: ["teams"] }
 );
 
-export const fetchProjects = unstable_cache(
-  async ({ limit = 10 }: { limit?: number }) =>
-    await prisma.project.findMany({
-      take: limit,
-      include: {
-        image: {
-          select: {
-            id: true,
-            url: true,
-            altText: true,
-          },
-        },
-      },
-    }),
-  ["projects-list"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["projects-list"] }
-);
-
 export const fetchCategories = unstable_cache(
   async () => await prisma.blogCategory.findMany(),
   ["categories"],
@@ -219,7 +201,7 @@ export const fetchBlogBySlug = (categorySlug: string, blogSlug: string) => {
         });
       } catch (error) {
         logger.error(error, `Error fetching blog: ${categorySlug}/${blogSlug}`);
-        return null;
+        throw error;
       }
     },
     [`blog-${categorySlug}-${blogSlug}`],
@@ -259,7 +241,7 @@ export const fetchJobCategories = unstable_cache(
 export const fetchJobs = (slug?: string) => {
   return unstable_cache(
     async () => {
-      const whereClause: any = {};
+      const whereClause: any = { status: "PUBLISHED" };
 
       if (slug) {
         whereClause.categories = {
@@ -320,7 +302,7 @@ export const fetchJobBySlug = (slug: string) => {
         });
       } catch (error) {
         logger.error(error, `Error fetching job by slug: ${slug}`);
-        return null;
+        throw error;
       }
     },
     [`job-${slug}`],
