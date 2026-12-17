@@ -7,10 +7,11 @@ import { useState, useEffect, useRef } from "react";
 import { Button } from "./ui/button";
 import logger from "@/lib/logger";
 import {
-  DesktopServicesMenu,
-  MobileServicesMenu,
+  DesktopNavMenu,
+  MobileNavMenu,
   type ServiceLink,
 } from "./services-menu";
+import { PRODUCTS } from "@/constants/products";
 
 const Navbar = ({ services }: { services: ServiceLink[] }) => {
   const [open, setopen] = useState(false);
@@ -32,6 +33,7 @@ const Navbar = ({ services }: { services: ServiceLink[] }) => {
       label: "Services",
       href: "/services",
     },
+    { label: "Products", href: "/products" }, // dropdown only, no page
     {
       label: "Projects",
       href: "/projects",
@@ -46,6 +48,18 @@ const Navbar = ({ services }: { services: ServiceLink[] }) => {
     },
     { label: "Learn With Us", href: "/learn-with-us" },
   ];
+
+  const menus: Record<string, { href?: string; items: typeof PRODUCTS }> = {
+    "/services": {
+      href: "/services",
+      items: services.map((s) => ({
+        name: s.name,
+        href: `/services/${s.slug}`,
+        description: s.description,
+      })),
+    },
+    "/products": { items: PRODUCTS },
+  };
 
   const isTransparent = pathname === "/" || pathname === "/contact";
   const isHomePage = pathname === "/";
@@ -133,13 +147,14 @@ const Navbar = ({ services }: { services: ServiceLink[] }) => {
           <Link rel="preload" href="/" aria-label="Home">
             <Image src="/logo.svg" alt="logo" width={45} height={45} />
           </Link>
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             <ul className="flex gap-5">
               {navLinks.map((link, index) =>
-                link.href === "/services" ? (
-                  <DesktopServicesMenu
+                menus[link.href] ? (
+                  <DesktopNavMenu
                     key={index}
-                    services={services}
+                    label={link.label}
+                    {...menus[link.href]}
                     textClass={
                       shouldBeTransparent ? "text-darkblue" : "text-gray-950"
                     }
@@ -164,7 +179,7 @@ const Navbar = ({ services }: { services: ServiceLink[] }) => {
             </Link>
           </div>
           <button
-            className="md:hidden"
+            className="lg:hidden"
             onClick={() => setopen(true)}
             aria-label="Open Menu"
           >
@@ -219,10 +234,11 @@ const Navbar = ({ services }: { services: ServiceLink[] }) => {
             <div className="flex flex-col gap-4 p-2 px-5">
               <ul className="space-y-2">
                 {navLinks.map((link, i) =>
-                  link.href === "/services" ? (
-                    <MobileServicesMenu
+                  menus[link.href] ? (
+                    <MobileNavMenu
                       key={i}
-                      services={services}
+                      label={link.label}
+                      {...menus[link.href]}
                       onNavigate={() => setopen(false)}
                     />
                   ) : (
