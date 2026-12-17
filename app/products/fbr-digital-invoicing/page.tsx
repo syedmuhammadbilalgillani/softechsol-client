@@ -24,6 +24,14 @@ const path = "/products/fbr-digital-invoicing";
 const title = "FBR Digital Invoicing Software in Pakistan";
 const description =
   "Create sales tax invoices, send them to FBR Digital Invoicing with your own token, and print them with the FBR invoice number and QR code.";
+const portalUrl = "https://invoicing.softechsol.com/login";
+
+const plans = [
+  { name: "Basic", invoices: "0–5", price: "Rs 500" },
+  { name: "Starter", invoices: "6–20", price: "Rs 1,000" },
+  { name: "Standard", invoices: "21–200", price: "Rs 2,000", popular: true },
+  { name: "Custom", invoices: "201+ (no cap)", price: "Rs 3,000" },
+];
 
 export const metadata: Metadata = {
   title,
@@ -143,9 +151,12 @@ export default function FbrDigitalInvoicingPage() {
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">SoftechSol Products / Digital Invoicing</p>
             <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">FBR digital invoicing, made simpler for your team.</h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">{description}</p>
-            <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "mt-9 bg-white text-[#0c1227] hover:bg-sky-100")}>
-              Request a demo <ArrowRight aria-hidden="true" />
-            </Link>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a href={portalUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "bg-white text-[#0c1227] hover:bg-sky-100")}>
+                Create account / Log in <ArrowRight aria-hidden="true" />
+              </a>
+              <Link href="/contact" className="text-sm font-semibold text-white underline decoration-sky-400 underline-offset-4 hover:text-sky-200">Request a demo</Link>
+            </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/15 bg-slate-800 shadow-2xl">
           <Image
@@ -196,6 +207,33 @@ export default function FbrDigitalInvoicingPage() {
         </div>
       </section>
 
+      <section id="pricing" className="bg-[#0c1227] px-4 py-20 text-white md:py-28">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-sky-300">Pricing plans</p>
+          <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <h2 className="max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">Choose a plan for your monthly invoice volume.</h2>
+            <p className="max-w-sm text-slate-300">All plans include FBR IRIS integration, phone and online support, and a 40% bonus on annual advance funding.</p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {plans.map((plan) => (
+              <article key={plan.name} className={cn("relative flex flex-col border p-7", plan.popular ? "border-sky-400 bg-[#123763]" : "border-white/20 bg-white/5")}>
+                {plan.popular && <p className="mb-4 w-fit bg-sky-400 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#0c1227]">Most popular</p>}
+                <h3 className="text-2xl font-bold">{plan.name}</h3>
+                <p className="mt-2 text-sm text-slate-300">{plan.invoices} FBR invoices submitted / month</p>
+                <p className="mt-8 text-3xl font-bold">{plan.price}<span className="text-base font-normal text-slate-300"> / month</span></p>
+                <p className="mt-2 text-sm text-slate-300">+ 5% service tax</p>
+                <ul className="mt-8 flex-1 space-y-3 border-t border-white/20 pt-6 text-sm text-slate-200">
+                  <li>40% annual advance funding bonus</li>
+                  <li>FBR IRIS integration</li>
+                  <li>Phone and online support</li>
+                </ul>
+                <a href={portalUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "mt-8 bg-white text-[#0c1227] hover:bg-sky-100")}>Create account / Log in <ArrowRight aria-hidden="true" /></a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[1fr_1.5fr] md:gap-20 md:py-28">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#0054a0]">Questions</p>
@@ -223,7 +261,10 @@ export default function FbrDigitalInvoicingPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-200">Get started</p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">See digital invoicing in action.</h2>
           </div>
-          <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "w-fit bg-white text-[#0c1227] hover:bg-sky-100")}>Request a demo <ArrowRight aria-hidden="true" /></Link>
+          <div className="flex flex-wrap gap-4">
+            <a href={portalUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "w-fit bg-white text-[#0c1227] hover:bg-sky-100")}>Create account / Log in <ArrowRight aria-hidden="true" /></a>
+            <Link href="/contact" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-fit border-white text-white hover:bg-white/10 hover:text-white")}>Request a demo</Link>
+          </div>
         </div>
       </section>
     </main>
