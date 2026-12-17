@@ -19,7 +19,7 @@ const ServicesSection = () => {
               Smart Digital Solutions for Growing Businesses
             </h2>
             <p className="text-slate-300 text-base md:text-lg max-w-2xl">
-              From fast websites and mobile apps to custom automations and AI—we deliver
+              From fast websites and mobile apps to custom automations and AI, we deliver
               custom software that solves real business challenges in plain English.
             </p>
           </div>

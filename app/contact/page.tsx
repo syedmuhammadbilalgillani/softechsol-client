@@ -75,7 +75,7 @@ const ContactUsPage = () => {
             Let&apos;s Talk About Your Project
           </h1>
           <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-            Tell us what you want to create or improve. Whether it&apos;s a new website, a mobile app, or smart software to save your team hours every day &mdash; we&apos;ll give you honest advice, a clear plan, and a realistic estimate.
+            Tell us what you want to create or improve. Whether it&apos;s a new website, a mobile app, or smart software to save your team hours every day, we&apos;ll give you honest advice, a clear plan, and a realistic estimate.
           </p>
         </div>
 
@@ -110,7 +110,7 @@ const ContactUsPage = () => {
                   </div>
                   <div>
                     <strong className="text-gray-900 block font-semibold">Real builders, no salespeople</strong>
-                    You&apos;ll talk with someone who actually builds software &mdash; no pushy sales pitches or confusing technical jargon.
+                    You&apos;ll talk with someone who actually builds software, with no pushy sales pitches or confusing technical jargon.
                   </div>
                 </li>
                 <li className="flex items-start gap-3">

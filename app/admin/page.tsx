@@ -15,7 +15,7 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard - Softech Solutions",
+  title: "Admin Dashboard - SoftechSol",
   robots: {
     index: false,
     follow: false,

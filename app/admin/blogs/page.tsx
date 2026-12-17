@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 100;
 
 export const metadata: Metadata = {
-  title: "Blogs Management - Softech Solutions",
+  title: "Blogs Management - SoftechSol",
   description: "Create and manage blog posts and articles for Softech Solutions",
   robots: {
     index: false,

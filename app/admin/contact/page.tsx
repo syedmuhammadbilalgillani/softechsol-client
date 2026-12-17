@@ -6,7 +6,7 @@ import ContactPageClient from "./contact-page-client";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contact Inquiries - Softech Solutions Admin",
+  title: "Contact Inquiries - SoftechSol Admin",
   description: "View and manage incoming customer leads and contact submissions",
   robots: {
     index: false,

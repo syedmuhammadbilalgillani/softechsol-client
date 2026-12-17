@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Sign In - Softech Solutions",
+  title: "Admin Sign In - SoftechSol",
   robots: {
     index: false,
     follow: false,

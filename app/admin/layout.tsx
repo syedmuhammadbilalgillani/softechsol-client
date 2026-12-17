@@ -3,7 +3,7 @@ import { Providers } from "@/components/providers";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Portal - Softech Solutions",
+  title: "Admin Portal - SoftechSol",
   description: "Administrative portal for Softech Solutions",
   robots: {
     index: false,

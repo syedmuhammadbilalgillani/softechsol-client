@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 100;
 
 export const metadata: Metadata = {
-  title: "Gallery Management - Softech Solutions",
+  title: "Gallery Management - SoftechSol",
   description: "Manage gallery images and media for Softech Solutions",
   robots: {
     index: false,

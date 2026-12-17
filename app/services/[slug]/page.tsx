@@ -60,7 +60,7 @@ export async function generateMetadata({
 
   if (!category) {
     return {
-      title: "Service Not Found | SoftechSol",
+      title: "Service Not Found",
       description: "The requested service category does not exist.",
       robots: {
         index: false,
@@ -75,7 +75,7 @@ export async function generateMetadata({
   const ogImage = `${DOMAIN_URL}${category.image.url}`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     metadataBase: new URL(DOMAIN_URL),
     openGraph: {

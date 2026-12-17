@@ -6,8 +6,13 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "./ui/button";
 import logger from "@/lib/logger";
+import {
+  DesktopServicesMenu,
+  MobileServicesMenu,
+  type ServiceLink,
+} from "./services-menu";
 
-const Navbar = () => {
+const Navbar = ({ services }: { services: ServiceLink[] }) => {
   const [open, setopen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
@@ -130,7 +135,16 @@ const Navbar = () => {
           </Link>
           <div className="hidden md:flex items-center gap-5">
             <ul className="flex gap-5">
-              {navLinks.map((link, index) => (
+              {navLinks.map((link, index) =>
+                link.href === "/services" ? (
+                  <DesktopServicesMenu
+                    key={index}
+                    services={services}
+                    textClass={
+                      shouldBeTransparent ? "text-darkblue" : "text-gray-950"
+                    }
+                  />
+                ) : (
                 <li key={index}>
                   <Link
                     href={link.href}
@@ -142,7 +156,8 @@ const Navbar = () => {
                     {link.label}
                   </Link>
                 </li>
-              ))}
+                )
+              )}
             </ul>
             <Link rel="preload" href="/contact" aria-label="Contact Us">
               <Button variant={"outline"}>Contact Us</Button>
@@ -203,7 +218,14 @@ const Navbar = () => {
           >
             <div className="flex flex-col gap-4 p-2 px-5">
               <ul className="space-y-2">
-                {navLinks.map((link, i) => (
+                {navLinks.map((link, i) =>
+                  link.href === "/services" ? (
+                    <MobileServicesMenu
+                      key={i}
+                      services={services}
+                      onNavigate={() => setopen(false)}
+                    />
+                  ) : (
                   <li
                     key={i}
                     className="hover:bg-gray-100 p-2 rounded-md transition-colors"
@@ -218,7 +240,8 @@ const Navbar = () => {
                       {link.label}
                     </Link>
                   </li>
-                ))}
+                  )
+                )}
               </ul>
             </div>
           </div>

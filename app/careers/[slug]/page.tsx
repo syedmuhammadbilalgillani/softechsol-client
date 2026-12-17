@@ -35,7 +35,7 @@ export async function generateMetadata({
 
     if (!job) {
       return {
-        title: "Job Not Found | SoftechSol Careers",
+        title: "Job Not Found",
         description: "The requested job position does not exist or has closed.",
         robots: { index: false, follow: false },
       };
@@ -48,7 +48,8 @@ export async function generateMetadata({
     const jobUrl = `${DOMAIN_URL}/careers/${decodedSlug}`;
 
     return {
-      title,
+      // The title already carries the brand, so skip the root template
+      title: title.includes("SoftechSol") ? { absolute: title } : title,
       description,
       metadataBase: new URL(DOMAIN_URL),
       openGraph: {
@@ -74,7 +75,7 @@ export async function generateMetadata({
   } catch (error) {
     logger.error("Error generating metadata for career page:", error);
     return {
-      title: "Careers | SoftechSol",
+      title: "Careers",
       description: "Explore career opportunities at SoftechSol.",
     };
   }

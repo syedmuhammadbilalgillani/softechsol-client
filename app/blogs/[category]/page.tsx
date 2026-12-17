@@ -35,7 +35,7 @@ export async function generateMetadata({
 
     if (!categoryData) {
       return {
-        title: "Category not found  ",
+        title: "Category not found",
         description: "The requested blog category does not exist.",
         robots: {
           index: false,
@@ -44,12 +44,13 @@ export async function generateMetadata({
       };
     }
 
-    const title = categoryData.meta_title || `${categoryData.name}   Blog`;
+    const title = categoryData.meta_title || `${categoryData.name} Blog`;
     const description = categoryData.meta_description || categoryData.description || `Explore articles in the ${categoryData.name} category from SoftechSol.`;
     const categoryUrl = `${DOMAIN_URL}/blogs/${categorySlug}`;
 
     return {
-      title,
+      // Avoid a second brand name if the admin meta title already has it
+      title: title.includes("SoftechSol") ? { absolute: title } : title,
       description,
       metadataBase: new URL(DOMAIN_URL),
       openGraph: {
@@ -92,7 +93,7 @@ export async function generateMetadata({
   } catch (error) {
     logger.error(error, "Error generating metadata for category page");
     return {
-      title: "Category   Blog",
+      title: "Blog Category",
       description: "Browse blog articles by category.",
     };
   }

@@ -3,7 +3,7 @@ import BackupRestore from "@/components/backup-restore";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Database Backup & Restore - Softech Solutions",
+  title: "Database Backup & Restore - SoftechSol",
   description: "Export and import complete database backups",
   robots: {
     index: false,

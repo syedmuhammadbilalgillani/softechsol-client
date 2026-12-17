@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 100;
 
 export const metadata: Metadata = {
-  title: "Job Categories Management - Softech Solutions",
+  title: "Job Categories Management - SoftechSol",
   description: "Manage job categories for organizing job listings",
   robots: {
     index: false,

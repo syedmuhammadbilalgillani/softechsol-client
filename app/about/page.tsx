@@ -19,7 +19,7 @@ import Image from "next/image";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "About Us | SoftechSol",
+  title: "About Us",
   description:
     "Meet the team at SoftechSol - real people building real software solutions. No corporate fluff, just honest work and results that matter. 50+ projects delivered, 7+ years of experience, 98% client satisfaction.",
   openGraph: {
@@ -102,7 +102,7 @@ const About = async () => {
           </h1>
           <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
             We partner directly with ambitious businesses and founders to engineer
-            high-speed web platforms, mobile apps, and automated workflows —
+            high-speed web platforms, mobile apps, and automated workflows,
             with zero agency fluff, transparent milestone pricing, and 100% code ownership.
           </p>
         </div>
@@ -127,7 +127,7 @@ const About = async () => {
                 Who We Actually Are
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-gray-600">
-                Let&apos;s be honest — we started SoftechSol because we were tired
+                Let&apos;s be honest: we started SoftechSol because we were tired
                 of seeing businesses get overcharged for software that
                 doesn&apos;t work. Some of us spent years in big agencies
                 watching clients pay six figures for websites that broke in a
@@ -165,7 +165,7 @@ const About = async () => {
               {
                 icon: <Users className="w-6 h-6 text-primary" />,
                 bold: "Direct Technical Access",
-                text: "Speak directly with the senior engineers and designers building your product — not non-technical middlemen.",
+                text: "Speak directly with the senior engineers and designers building your product, not non-technical middlemen.",
               },
               {
                 icon: <ShieldCheck className="w-6 h-6 text-primary" />,

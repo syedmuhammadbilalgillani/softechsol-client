@@ -52,7 +52,7 @@ export const faqs = [
   {
     question: "How do we get started on a project?",
     answer:
-      "Simply book a free discovery call or reach out via WhatsApp. You'll speak directly with a senior technical lead—not a commission-driven salesperson—to discuss your requirements, budget, and timeline.",
+      "Simply book a free discovery call or reach out via WhatsApp. You'll speak directly with a senior technical lead (not a commission-driven salesperson) to discuss your requirements, budget, and timeline.",
   },
   {
     question: "What is your typical project timeline?",

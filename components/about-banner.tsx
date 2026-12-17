@@ -112,7 +112,7 @@ const AboutBanner = () => {
               id="about-banner-heading"
               className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight tracking-tight"
             >
-              We Build Software That Works —{" "}
+              We Build Software That Works,{" "}
               <span className="text-[#0054a0]">
                 Without The Agency Fluff or Bloated Price Tags
               </span>
@@ -124,7 +124,7 @@ const AboutBanner = () => {
               We founded SoftechSol after seeing businesses waste months and tens of thousands of dollars on agencies that outsourced their work, made false promises, or handed over fragile code that broke after launch.
             </p>
             <p className="text-sm sm:text-base text-slate-700">
-              When you partner with us, you work directly with experienced software engineers and product designers who understand real-world business objectives. No sales middlemen playing telephone—just transparent milestones, weekly progress demos, and reliable software engineered to grow with you.
+              When you partner with us, you work directly with experienced software engineers and product designers who understand real-world business objectives. No sales middlemen playing telephone. Just transparent milestones, weekly progress demos, and reliable software engineered to grow with you.
             </p>
           </motion.div>
 

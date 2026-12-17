@@ -55,7 +55,7 @@ export async function generateMetadata({
 
     if (!blog) {
       return {
-        title: "Blog post not found  ",
+        title: "Blog post not found",
         description: "The requested blog post does not exist.",
         robots: {
           index: false,
@@ -80,7 +80,8 @@ export async function generateMetadata({
     const blogUrl = `${DOMAIN_URL}/blogs/${categorySlug}/${blogSlug}`;
 
     return {
-      title,
+      // Avoid a second brand name if the admin meta title already has it
+      title: title.includes("SoftechSol") ? { absolute: title } : title,
       description: description.substring(0, 160),
       metadataBase: new URL(DOMAIN_URL),
       keywords: blog?.meta_keywords?.split(",").map((k: string) => k.trim()),
@@ -148,7 +149,7 @@ export async function generateMetadata({
   } catch (error) {
     logger.error(error, "Error generating metadata for blog detail page");
     return {
-      title: "Blog Post  ",
+      title: "Blog Post",
       description: "Read this article from SoftechSol.",
     };
   }

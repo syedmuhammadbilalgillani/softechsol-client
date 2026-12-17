@@ -1,10 +1,26 @@
 import { DOMAIN_URL, socialMediaLinks } from "@/constants/url";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { Nunito } from "next/font/google";
 import "./globals.css";
+import { SERVICES_DATA } from "@/constants/services";
 import ScrollToTop from "@/components/scroll-to-top";
 import ChatWidget from "@/components/chat-widget";
 import { Toaster } from "@/components/ui/sonner";
+
+// Only what the navbar needs, so the full services content stays on the server
+const serviceLinks = SERVICES_DATA.map(({ name, slug, shortDescription }) => ({
+  name,
+  slug,
+  description: shortDescription,
+}));
+
+// Self-hosted at build time, so no runtime request to Google Fonts
+const nunito = Nunito({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-nunito",
+  display: "swap",
+});
 
 // Lazy load Navbar and Footer with better optimization
 const Navbar = dynamic(() => import("@/components/navbar"), {
@@ -106,16 +122,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ scrollBehavior: "smooth" }}>
+    <html lang="en" className={nunito.variable} style={{ scrollBehavior: "smooth" }}>
       <head>
-        {/* Preconnect to Google Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-
         {/* Preconnect to external resources */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
@@ -140,7 +148,7 @@ export default function RootLayout({
             "--error-text": "var(--destructive)",
           } as React.CSSProperties & Record<string, string>}
         />
-        <Navbar />
+        <Navbar services={serviceLinks} />
         {children}
         <Footer />
         <ScrollToTop />

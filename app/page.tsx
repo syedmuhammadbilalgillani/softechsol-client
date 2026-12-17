@@ -31,7 +31,7 @@ const FaqsSection = dynamic(() => import("@/components/faqs-section"), {
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: "SoftechSol - Software Development Company" },
   description:
     "SoftechSol - Leading software development company. We provide innovative software solutions, web development, mobile apps, and digital transformation services. Transform your business with our expert team.",
   openGraph: {

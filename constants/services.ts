@@ -60,7 +60,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
     shortDescription:
       "We design and engineer modern company websites, custom e-commerce stores, and secure web portals tailored to your business goals. Fast-loading, mobile-first, and SEO-optimized from day one.",
     description:
-      "Your website is the digital storefront of your business. We engineer custom web applications that load in under 2 seconds, look flawless across every smartphone and desktop, and turn visitors into loyal clients. No slow templates or bloated builders—just clean, reliable, and scalable web solutions built on modern tech.",
+      "Your website is the digital storefront of your business. We engineer custom web applications that load in under 2 seconds, look flawless across every smartphone and desktop, and turn visitors into loyal clients. No slow templates or bloated builders, just clean, reliable, and scalable web solutions built on modern tech.",
     iconName: "Globe",
     image: {
       url: "/services/Web_Development_Services.webp",
@@ -221,7 +221,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
       {
         question: "How much does a custom web development project cost?",
         answer:
-          "Costs depend on scope: a high-converting corporate website typically ranges from $1,000 to $2,500, while custom web applications or SaaS portals with dashboards and payment logic typically range from $3,000 to $8,000+. We always provide a transparent, fixed-price milestone estimate before any work begins—no surprise hourly billing.",
+          "Costs depend on scope: a high-converting corporate website typically ranges from $1,000 to $2,500, while custom web applications or SaaS portals with dashboards and payment logic typically range from $3,000 to $8,000+. We always provide a transparent, fixed-price milestone estimate before any work begins, with no surprise hourly billing.",
       },
       {
         question: "How long will it take to build and launch my website?",
@@ -281,7 +281,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
       },
       {
         problem: "Apps getting repeatedly rejected by Apple or Google due to strict privacy, permission, or design guidelines.",
-        solution: "We manage the entire submission lifecycle—privacy policies, test accounts, and store listings—guaranteeing smooth store approval.",
+        solution: "We manage the entire submission lifecycle (privacy policies, test accounts, and store listings), guaranteeing smooth store approval.",
       },
       {
         problem: "Apps that lag on older phones, crash on launch, or drain battery, resulting in 1-star reviews and uninstalls.",
@@ -402,12 +402,12 @@ export const SERVICES_DATA: ServiceCategory[] = [
       {
         question: "Should I build a native app or cross-platform (Flutter/React Native)?",
         answer:
-          "For 95% of businesses, cross-platform frameworks like Flutter or React Native are the smartest choice. They deliver 60fps native performance, look identical to native apps, and allow you to launch on both iOS and Android from one codebase—saving 40%+ on development and future maintenance costs.",
+          "For 95% of businesses, cross-platform frameworks like Flutter or React Native are the smartest choice. They deliver 60fps native performance, look identical to native apps, and allow you to launch on both iOS and Android from one codebase, saving 40%+ on development and future maintenance costs.",
       },
       {
         question: "Who handles submitting the app to Apple and Google?",
         answer:
-          "We handle 100% of the submission process. From generating required certificate profiles, configuring privacy manifests, taking App Store screenshots, to answering Apple/Google reviewer questions—we manage the process until your app is live and approved.",
+          "We handle 100% of the submission process. From generating required certificate profiles, configuring privacy manifests, taking App Store screenshots, to answering Apple/Google reviewer questions. We manage the process until your app is live and approved.",
       },
       {
         question: "How long does a mobile app project take from start to launch?",
@@ -437,7 +437,7 @@ export const SERVICES_DATA: ServiceCategory[] = [
     shortDescription:
       "Stop wasting staff hours on manual data entry. We connect your CRM, accounting, and communication tools to run on autopilot with zero errors.",
     description:
-      "Every hour your team spends manually copying information between forms, spreadsheets, and CRMs is an hour lost on revenue-generating work. We build secure, event-driven automated workflows that connect your existing business tools—transferring data, issuing invoices, and sending customer notifications in under a second.",
+      "Every hour your team spends manually copying information between forms, spreadsheets, and CRMs is an hour lost on revenue-generating work. We build secure, event-driven automated workflows that connect your existing business tools, transferring data, issuing invoices, and sending customer notifications in under a second.",
     iconName: "Workflow",
     image: {
       url: "/services/Business_Workflow_Automation_Dashboard.webp",

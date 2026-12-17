@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 100;
 
 export const metadata: Metadata = {
-  title: "Podcasts Management - Softech Solutions",
+  title: "Podcasts Management - SoftechSol",
   description: "Manage podcast information and featured podcasts",
   robots: {
     index: false,
