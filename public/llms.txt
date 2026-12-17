@@ -1,0 +1,24 @@
+# SoftechSol
+
+> SoftechSol is a software development company in Lahore, Pakistan, building web apps, mobile apps, automation and AI solutions.
+
+## Products
+
+- [FBR Digital Invoicing](https://softechsol.com/products/fbr-digital-invoicing): Web software to create sales tax invoices, send them to FBR Digital Invoicing with the business's own token, and print them with the FBR invoice number and QR code on A4 or 58/80 mm thermal paper. SoftechSol is not part of FBR.
+
+## Services
+
+- [Custom Web Development](https://softechsol.com/services/web-development): We design and engineer modern company websites, custom e-commerce stores, and secure web portals tailored to your business goals. Fast-loading, mobile-first, and SEO-optimized from day one.
+- [Mobile App Development](https://softechsol.com/services/mobile-development): Transform your business idea into a top-rated mobile app on iOS and Android. High-speed performance, intuitive UI, and guaranteed App Store approval.
+- [Business Workflow Automation](https://softechsol.com/services/business-automation): Stop wasting staff hours on manual data entry. We connect your CRM, accounting, and communication tools to run on autopilot with zero errors.
+- [Agentic AI & Custom Chatbots](https://softechsol.com/services/agentic-ai): Deploy custom AI agents trained exclusively on your business data. They qualify incoming customer leads, resolve support inquiries instantly, and summarize complex business tasks with zero downtime.
+- [UI/UX Design & Prototyping](https://softechsol.com/services/ui-ux-design): We design clean, conversion-focused user interfaces and interactive click-through prototypes in Figma before writing code. Test and validate your product experience with real users risk-free.
+- [Cloud Deployment & Maintenance](https://softechsol.com/services/deployment-and-maintenance): Keep your digital applications protected, lightning-fast, and always online. We handle cloud architecture, SSL setup, automated daily backups, security patching, and proactive 24/7 monitoring.
+
+## Company
+
+- [About](https://softechsol.com/about)
+- [Projects](https://softechsol.com/projects)
+- [Blogs](https://softechsol.com/blogs)
+- [Careers](https://softechsol.com/careers)
+- [Contact](https://softechsol.com/contact): info@softechsol.com
