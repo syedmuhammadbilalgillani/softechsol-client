@@ -287,7 +287,7 @@ const About = async () => {
               <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">Leadership</p>
               <h2 id="ceo-heading" className="text-3xl font-bold md:text-4xl">McKaleb Eddie Harlemon</h2>
               <p className="mt-3 text-lg text-slate-300">CEO, SoftechSol</p>
-              <p className="mt-2 text-sm font-medium text-sky-300">From USA</p>
+              <p className="mt-2 text-sm font-medium text-sky-300">USA</p>
             </div>
           </div>
         </section>
