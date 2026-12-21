@@ -272,22 +272,39 @@ const About = async () => {
         <AboutStatsSection />
 
         <section aria-labelledby="ceo-heading" className="py-12 md:py-16">
-          <div className="grid items-center gap-8 rounded-3xl bg-[#0c1227] p-6 text-white md:grid-cols-[minmax(0,320px)_1fr] md:gap-12 md:p-10">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white/10">
-              <Image
-                src="/api/ceo-image"
-                alt="McKaleb Eddie Harlemon, CEO of SoftechSol"
-                fill
-                unoptimized
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 320px"
-              />
-            </div>
+          <div className="grid items-center gap-8 rounded-3xl bg-[#0c1227] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
             <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">Leadership</p>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-300">Meet our CEO</p>
               <h2 id="ceo-heading" className="text-3xl font-bold md:text-4xl">McKaleb Eddie Harlemon</h2>
-              <p className="mt-3 text-lg text-slate-300">CEO, SoftechSol</p>
-              <p className="mt-2 text-sm font-medium text-sky-300">USA</p>
+              <p className="mt-3 text-slate-300">A short introduction from our CEO.</p>
+              <div className="mt-6 flex items-center gap-4 border-t border-white/10 pt-6">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white/10 ring-2 ring-sky-400/40">
+                  <Image
+                    src="/api/ceo-image"
+                    alt="McKaleb Eddie Harlemon, CEO of SoftechSol"
+                    fill
+                    unoptimized
+                    className="object-cover"
+                    sizes="64px"
+                  />
+                </div>
+                <div>
+                  <p className="text-lg font-semibold">CEO, SoftechSol</p>
+                  <p className="text-sm font-medium text-sky-300">USA</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/10">
+              <iframe
+                className="absolute inset-0 h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/h2af_AFp_0s"
+                title="Introduction from McKaleb Eddie Harlemon, CEO of SoftechSol"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
           </div>
         </section>
