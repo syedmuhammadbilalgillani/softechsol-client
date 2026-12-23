@@ -4,7 +4,7 @@
 
 ## Products
 
-- [FBR Digital Invoicing](https://softechsol.com/products/fbr-digital-invoicing): Web software to create sales tax invoices, send them to FBR Digital Invoicing with the business's own token, and print them with the FBR invoice number and QR code on A4 or 58/80 mm thermal paper. SoftechSol is not part of FBR.
+- [Soft FBR Invoice](https://softfbr.softechsol.com): FBR digital invoicing software to create sales tax invoices, send them to FBR Digital Invoicing with the business's own token, and print them with the FBR invoice number and QR code on A4 or 58/80 mm thermal paper. SoftechSol is not part of FBR.
 
 ## Services
 

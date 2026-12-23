@@ -37,7 +37,7 @@ const Footer = () => {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "FBR Digital Invoicing", href: "/products/fbr-digital-invoicing" },
+    { label: "Soft FBR Invoice", href: "https://softfbr.softechsol.com" },
     { label: "Projects", href: "/projects" },
     { label: "Blogs", href: "/blogs" },
     { label: "Careers", href: "/careers" },

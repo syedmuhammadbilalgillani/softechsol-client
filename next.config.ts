@@ -77,6 +77,16 @@ const nextConfig: NextConfig = {
   // React strict mode for better performance
   reactStrictMode: true,
 
+  async redirects() {
+    return [
+      {
+        // The product moved to its own site; keeps old links working
+        source: "/products/fbr-digital-invoicing",
+        destination: "https://softfbr.softechsol.com",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
